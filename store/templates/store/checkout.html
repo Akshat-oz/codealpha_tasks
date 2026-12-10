@@ -1,0 +1,20 @@
+{% extends 'store/base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="two-col">
+  <form method="post" class="panel">{% csrf_token %}
+    <h2>Delivery details</h2>
+    {{ form.as_p }}
+    <button class="btn primary">Place order · ₹{{ total }}</button>
+  </form>
+  <aside class="panel">
+    <h2>Order summary</h2>
+    <ul class="plain">
+      {% for i in items %}<li>{{ i.quantity }} × {{ i.product.name }} <span>₹{{ i.subtotal }}</span></li>{% endfor %}
+    </ul>
+    <p class="total">Total <strong>₹{{ total }}</strong></p>
+    <p class="muted">Payment: cash on delivery (demo).</p>
+  </aside>
+</div>
+{% endblock %}
