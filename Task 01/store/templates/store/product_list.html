@@ -1,0 +1,29 @@
+{% extends 'store/base.html' %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<div class="bar">
+  <h1>Products</h1>
+  <form method="get" class="search">
+    <input name="q" value="{{ q }}" placeholder="Search products…">
+    <button class="btn">Search</button>
+  </form>
+</div>
+{% if products %}
+<div class="grid">
+  {% for product in products %}
+  <article class="card">
+    <a href="{{ product.get_absolute_url }}" class="thumb">{% include 'store/_thumb.html' %}</a>
+    <div class="card-body">
+      <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+      <p class="price">₹{{ product.price }}</p>
+      {% if product.stock %}
+      <form method="post" action="{% url 'cart_add' product.id %}" class="add-form">{% csrf_token %}
+        <button class="btn primary">Add to cart</button>
+      </form>
+      {% else %}<p class="muted">Out of stock</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}<p class="muted">No products found.</p>{% endif %}
+{% endblock %}
