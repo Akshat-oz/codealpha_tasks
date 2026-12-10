@@ -94,4 +94,5 @@ The tests cover search, cart totals, stock limits, registration, checkout, and m
 ## About me
 
 Akshat Jaiswal, BCA student from Prayagraj.
+
 LinkedIn: https://www.linkedin.com/in/akshatjais22
